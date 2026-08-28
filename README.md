@@ -1,28 +1,51 @@
-# Local Agent — Backend
+# W-AI — Offline AI Agent 🤖
 
-Express server that bridges the React frontend to your local Ollama model.
+> A privacy-focused AI assistant that runs Large Language Models locally using Ollama — without requiring cloud AI APIs.
 
-## Run
+W-AI is a full-stack AI chat application built to provide a ChatGPT-like experience while running AI inference locally on your computer.
 
-```bash
-cd backend
-npm install
-npm run dev
-```
+## ✨ Features
 
-Starts on http://localhost:5000. Make sure Ollama is running first
-(`ollama serve`, or it's already running if you've used `ollama run` before).
+- 🤖 Fully offline AI inference
+- 🔒 Privacy-focused local conversations
+- 💬 Multiple chat sessions
+- 🧠 Conversation history and context
+- 🔄 Ollama model selection
+- 💻 Coding and debugging assistance
+- 📄 Code and file input
+- ⚡ Local LLM inference
+- 🎨 Modern responsive chat interface
+- 🌐 REST API with Express.js
 
-## Route
+## 🛠️ Tech Stack
 
-```
-POST /api/chat
-Body:     { "model": "qwen3:4b", "messages": [{ "role": "user", "content": "..." }, ...] }
-Response: { "reply": "..." }
-```
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
 
-`messages` is the full conversation so far (the frontend keeps history per
-chat session and sends it every time, so the model has context). `model` is
-optional — falls back to the `DEFAULT_MODEL` constant in `server.js` if
-omitted. Internally this is passed straight through to
-`http://localhost:11434/api/chat` with `stream: false`.
+### Backend
+- Node.js
+- Express.js
+- REST API
+- CORS
+
+### AI
+- Ollama
+- Local Large Language Models
+- Default Model: `qwen3:4b`
+
+## 🏗️ Architecture
+
+```text
+React Frontend
+      ↓
+Node.js + Express
+      ↓
+Ollama API
+      ↓
+Local LLM
+      ↓
+AI Response
